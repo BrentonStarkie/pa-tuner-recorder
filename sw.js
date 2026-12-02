@@ -10,7 +10,8 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    // only the recorder's own old caches: the PA Tuner app keeps its cache on the same address
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("pa-tuner-recorder-") && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
